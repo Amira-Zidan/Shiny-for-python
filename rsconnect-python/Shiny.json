@@ -1,0 +1,12 @@
+{
+    "https://api.shinyapps.io": {
+        "server_url": "https://api.shinyapps.io",
+        "filename": "Z:\\Shiny",
+        "app_url": "https://amirazidan.shinyapps.io/shiny/",
+        "app_id": "16519385",
+        "app_guid": null,
+        "title": "Shiny",
+        "app_mode": "python-shiny",
+        "app_store_version": 1
+    }
+}
