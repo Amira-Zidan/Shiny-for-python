@@ -1,8 +1,11 @@
+from flask.templating import _render
 import pandas as pd
 import matplotlib.pyplot as plt
 import numpy as np
 from pathlib import Path
 from shiny import App, ui, render_plot
+from shiny import render
+from matplotlib import ticker
 
 
 # Load data (path relative to this file)
@@ -31,11 +34,32 @@ def server(input, output, session):
         ax.set_title("YouTube subscribers")
         ax.set_xlabel("Subscribers")
         ax.set_ylabel("Density")
-        fig.tight_layout()
+        ax.xaxis.set_major_locator(ticker.MaxNLocator(integer=True))
+        ax.xaxis.set_major_formatter(ticker.FuncFormatter(lambda x, p: format(int(x), ',')))
+
+                                   
+        plt.xticks(rotation=45)
+        plt.grid(True)
         return fig
 
 
 app = App(app_ui, server)
+from shiny import render
 
+from shiny import render
 
+@render.data_frame  
+def YouTube_df():
+    return df_filtered 
+from shiny import ui
+
+app_ui = ui.page_fluid(
+    # إضافة تنسيق لإظهار الحدود بين الخلايا
+    ui.tags.style("""
+        .shiny-data-grid table, .shiny-data-grid th, .shiny-data-grid td {
+            border: 1px solid #ddd !important;
+        }
+    """),
     
+    ui.output_data_frame("YouTube_df")
+)
